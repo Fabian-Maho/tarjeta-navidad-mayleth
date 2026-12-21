@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Navidad!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #12403f 0%, #061c1b 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    .sparkle {
+      position: absolute;
+      background: radial-gradient(circle, #ffe8a3, transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .card-container { width: 100%; max-width: 420px; text-align: center; z-index: 10; }
+
+    .cover-screen {
+      background: rgba(10, 42, 41, 0.85);
+      border: 2px solid #d4af37;
+      border-radius: 24px;
+      padding: 28px 18px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 25px rgba(212,175,55,.2);
+    }
+    .cover-screen.hidden { display: none; }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.9rem;
+      color: #f3d27a;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(243,210,122,.4);
+      line-height: 1.15;
+    }
+    .subtitle { font-size: 1rem; color: #e0f2f1; letter-spacing: .5px; }
+
+    /* ---- Nivel: pintar margaritas ---- */
+    .scene { position: relative; height: 330px; margin-top: 6px; }
+
+    .gift-btn {
+      position: absolute; left: 50%; top: 34px; transform: translateX(-50%);
+      background: transparent; border: none; cursor: pointer; outline: none;
+      animation: bounce 2s infinite; z-index: 3; padding: 6px;
+    }
+    .gift-emoji { font-size: 5.2rem; filter: drop-shadow(0 0 18px rgba(243,210,122,.6)); display:block; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+    .gift-btn.shake { animation: shake .45s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(-50%) rotate(0); }
+      25% { transform: translateX(-58%) rotate(-5deg); }
+      75% { transform: translateX(-42%) rotate(5deg); }
+    }
+    .gift-btn.opening { animation: giftOpen 1.2s ease forwards; }
+    @keyframes giftOpen {
+      0% { transform: translateX(-50%) scale(1); }
+      40% { transform: translateX(-50%) scale(1.35) rotate(-6deg); }
+      70% { transform: translateX(-50%) scale(1.2) rotate(6deg); }
+      100% { transform: translateX(-50%) scale(1.45); filter: drop-shadow(0 0 34px rgba(255,232,163,.95)); }
+    }
+
+    .daisy {
+      position: absolute; background: transparent; border: none; cursor: pointer;
+      outline: none; padding: 4px; z-index: 4; width: 92px;
+      transition: transform .35s ease;
+    }
+    .daisy svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .daisy .petal {
+      fill: rgba(255,255,255,.04);
+      stroke: rgba(255,240,200,.75);
+      stroke-width: 1.6;
+      stroke-dasharray: 4 3;
+      transition: fill .7s ease, stroke .7s ease;
+    }
+    .daisy .center {
+      fill: rgba(255,255,255,.04);
+      stroke: rgba(255,240,200,.75); stroke-width: 1.6; stroke-dasharray: 4 3;
+      transition: fill .7s ease .15s, stroke .7s ease .15s;
+    }
+    .daisy .stem, .daisy .leaf {
+      fill: none; stroke: rgba(178,223,219,.55); stroke-width: 2.4;
+      stroke-linecap: round; stroke-dasharray: 4 3;
+      transition: stroke .7s ease .25s, fill .7s ease .25s;
+    }
+    .daisy .leaf { fill: rgba(255,255,255,.03); }
+    .daisy:not(.painted):hover { transform: scale(1.08); }
+    .daisy:not(.painted) { animation: sway 3.4s ease-in-out infinite; }
+    @keyframes sway { 0%,100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+
+    .daisy.painted { cursor: default; animation: bloom .8s cubic-bezier(.175,.885,.32,1.4); }
+    @keyframes bloom {
+      0% { transform: scale(.82) rotate(-6deg); }
+      55% { transform: scale(1.18) rotate(4deg); }
+      100% { transform: scale(1.06) rotate(0); }
+    }
+    .daisy.painted .petal {
+      fill: var(--petal, #ffffff);
+      stroke: rgba(212,175,55,.55); stroke-dasharray: none;
+      filter: drop-shadow(0 0 5px rgba(255,240,200,.55));
+    }
+    .daisy.painted .center {
+      fill: #f6c945; stroke: #d4af37; stroke-dasharray: none;
+      filter: drop-shadow(0 0 6px rgba(246,201,69,.8));
+    }
+    .daisy.painted .stem { stroke: #57a773; stroke-dasharray: none; }
+    .daisy.painted .leaf { fill: #57a773; stroke: #3f7d57; stroke-dasharray: none; }
+
+    .scene.completed .daisy.painted { animation: glowPulse 1s ease-in-out infinite alternate; }
+    @keyframes glowPulse {
+      from { filter: drop-shadow(0 0 2px rgba(255,232,163,.4)); }
+      to   { filter: drop-shadow(0 0 14px rgba(255,232,163,.95)); }
+    }
+
+    .hint { font-size: .98rem; font-weight: 600; color: #ffe082; min-height: 1.5em; margin-top: 2px; }
+    .progress-label { font-size: .9rem; color: #e0f2f1; margin-top: 8px; letter-spacing: .4px; }
+    .progress-track {
+      height: 10px; border-radius: 999px; margin: 8px 26px 0;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(243,210,122,.45);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #b8860b, #f3d27a, #fff3c4);
+      transition: width .6s ease;
+    }
+
+    /* ---- Pantalla revelada ---- */
+    .reveal-screen {
+      display: none;
+      background: rgba(8,34,33,.95);
+      border: 2px solid #f3d27a;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 35px rgba(243,210,122,.35);
+      animation: popIn .7s cubic-bezier(.175,.885,.32,1.275) forwards;
+    }
+    .reveal-screen.active { display: block; }
+    @keyframes popIn { 0% { transform: scale(.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    .badge {
+      display: inline-block; background: #f3d27a; color: #061c1b;
+      font-size: .75rem; font-weight: 700; padding: 6px 14px;
+      border-radius: 20px; letter-spacing: 1.5px; margin-bottom: 14px;
+    }
+    .daisy-row { font-size: 1.35rem; letter-spacing: 6px; margin-bottom: 4px; }
+    .voucher-box {
+      border: 1px dashed #f3d27a; border-radius: 16px;
+      padding: 20px 15px; margin: 18px 0;
+      background: rgba(243,210,122,.06);
+    }
+    .voucher-label { font-size: .85rem; letter-spacing: 2px; color: #b2dfdb; margin-bottom: 8px; }
+    .voucher-title { font-size: 1.5rem; font-weight: 700; color: #f3d27a; line-height: 1.3; }
+    .voucher-desc { font-size: .85rem; color: #e0f2f1; margin-top: 8px; }
+    .date-box {
+      background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px;
+      margin-bottom: 18px; font-size: 1rem; font-weight: 600; color: #ffe082;
+    }
+    .footer-msg { font-size: .95rem; line-height: 1.55; color: #e0f2f1; font-style: italic; }
+
+    .confetti { position: fixed; top: -10px; z-index: 999; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+    .falling-petal {
+      position: fixed; top: -24px; z-index: 998; pointer-events: none;
+      border-radius: 80% 4px 80% 4px;
+      animation: petalFall linear forwards;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(55vh) translateX(34px) rotate(200deg); }
+      100% { transform: translateY(112vh) translateX(-22px) rotate(400deg); opacity: .9; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <!-- Pantalla inicial: nivel artístico -->
+    <div class="cover-screen" id="cover">
+      <h1>¡Feliz Navidad!</h1>
+      <p class="subtitle">Tienes una sorpresa especial ✨</p>
+
+      <div class="scene" id="scene">
+        <button class="gift-btn" id="gift" aria-label="Regalo cerrado">
+          <span class="gift-emoji" id="giftEmoji">🎁</span>
+        </button>
+        <!-- Las 5 margaritas se dibujan con JavaScript -->
+      </div>
+
+      <p class="hint" id="hint">🎨 Pinta las margaritas para desbloquear tu regalo</p>
+      <p class="progress-label" id="progressLabel">🌼 0 de 5 margaritas</p>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- Pantalla revelada -->
+    <div class="reveal-screen" id="reveal">
+      <div class="badge">✨ REGALO DESBLOQUEADO ✨</div>
+      <div class="daisy-row">🌼🌼🌼</div>
+      <h1>¡Feliz Navidad, Mayleth!</h1>
+
+      <div class="voucher-box">
+        <div class="voucher-label">VALE POR:</div>
+        <div class="voucher-title">1 Sesión de<br>Facial Hidratante</div>
+        <div class="voucher-desc">Piel fresca, suave e hidratada</div>
+      </div>
+
+      <div class="date-box">📅 Cita confirmada: Sábado 26 de Diciembre</div>
+
+      <p class="footer-msg">Mayleth, como una margarita, tu luz se nota sin hacer ruido. Te mereces este momento para florecer: descansar, hidratar tu piel y seguir brillando con esa calma tan tuya 🌼✨</p>
+    </div>
+  </div>
+
+  <script>
+    // Destellos de fondo
+    for (let i = 0; i < 25; i++) {
+      let s = document.createElement('div');
+      s.className = 'sparkle';
+      let size = Math.random() * 6 + 3;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(s);
+    }
+
+    // ---- Dibujar una margarita en contorno (SVG) ----
+    function daisySVG() {
+      let petals = '';
+      for (let i = 0; i < 8; i++) {
+        petals += '<ellipse class="petal" cx="50" cy="22" rx="10.5" ry="21" transform="rotate(' + (i * 45) + ' 50 42)"/>';
+      }
+      return '<svg viewBox="0 0 100 118" aria-hidden="true">' +
+        '<path class="stem" d="M50 54 C 47 78, 53 96, 50 114"/>' +
+        '<path class="leaf" d="M50 88 C 34 82, 26 70, 27 60 C 40 63, 48 73, 50 88 Z"/>' +
+        petals +
+        '<circle class="center" cx="50" cy="42" r="12.5"/>' +
+        '</svg>';
+    }
+
+    // Posiciones alrededor del regalo y color de pétalos de cada margarita
+    const spots = [
+      { left: '0%',   top: '8px',   petal: '#ffffff', delay: '0s'   },
+      { left: '72%',  top: '8px',   petal: '#ffd9e8', delay: '.5s'  },
+      { left: '-2%',  top: '168px', petal: '#ffd9e8', delay: '1s'   },
+      { left: '74%',  top: '168px', petal: '#ffffff', delay: '1.5s' },
+      { left: '37%',  top: '205px', petal: '#fff3c4', delay: '.8s'  }
+    ];
+
+    const scene = document.getElementById('scene');
+    const hint = document.getElementById('hint');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressFill = document.getElementById('progressFill');
+    let painted = 0;
+    const total = spots.length;
+    let finished = false;
+
+    spots.forEach(function (spot, idx) {
+      const btn = document.createElement('button');
+      btn.className = 'daisy';
+      btn.style.left = spot.left;
+      btn.style.top = spot.top;
+      btn.style.setProperty('--petal', spot.petal);
+      btn.style.animationDelay = spot.delay;
+      btn.setAttribute('aria-label', 'Pintar margarita ' + (idx + 1));
+      btn.innerHTML = daisySVG();
+      btn.addEventListener('click', function () { paintDaisy(btn); });
+      scene.appendChild(btn);
+    });
+
+    function paintDaisy(btn) {
+      if (finished || btn.classList.contains('painted')) return;
+      btn.classList.add('painted');
+      painted++;
+      progressLabel.textContent = '🌼 ' + painted + ' de ' + total + ' margaritas';
+      progressFill.style.width = (painted / total * 100) + '%';
+      if (painted < total) {
+        hint.textContent = painted === total - 1
+          ? '¡Ya casi! Solo falta una 🌼'
+          : '¡Qué bonita! Sigue pintando 🎨';
+      } else {
+        completeLevel();
+      }
+    }
+
+    // Tocar el regalo antes de tiempo no salta el nivel
+    const gift = document.getElementById('gift');
+    gift.addEventListener('click', function () {
+      if (finished) return;
+      gift.classList.remove('shake');
+      void gift.offsetWidth; // reinicia la animación
+      gift.classList.add('shake');
+      hint.textContent = 'Primero pinta las margaritas 🌼';
+    });
+
+    function completeLevel() {
+      finished = true;
+      scene.classList.add('completed');
+      hint.textContent = '¡Nivel completado! 🌼 Abriendo tu sorpresa…';
+      gift.classList.add('opening');
+      setTimeout(function () {
+        document.getElementById('giftEmoji').textContent = '✨';
+        launchConfetti();
+        launchPetals();
+      }, 650);
+      setTimeout(function () {
+        document.getElementById('cover').classList.add('hidden');
+        document.getElementById('reveal').classList.add('active');
+        launchConfetti();
+        launchPetals();
+      }, 1900);
+    }
+
+    function launchConfetti() {
+      const colors = ['#f3d27a', '#ffe082', '#ffffff', '#b8860b', '#4db6ac', '#ffd9e8'];
+      for (let i = 0; i < 60; i++) {
+        let c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width = (Math.random() * 8 + 5) + 'px';
+        c.style.height = (Math.random() * 8 + 5) + 'px';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+      }
+    }
+
+    function launchPetals() {
+      const colors = ['#ffffff', '#ffd9e8', '#fff3c4'];
+      for (let i = 0; i < 34; i++) {
+        let p = document.createElement('div');
+        p.className = 'falling-petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        let w = Math.random() * 10 + 12;
+        p.style.width = w + 'px';
+        p.style.height = (w * 1.5) + 'px';
+        p.style.animationDuration = (Math.random() * 2.4 + 3.2) + 's';
+        p.style.animationDelay = (Math.random() * 0.9) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 6500);
+      }
+    }
+  </script>
+</body>
+</html>
