@@ -137,7 +137,18 @@
     }
 
     .hint { font-size: .98rem; font-weight: 600; color: #ffe082; min-height: 1.5em; margin-top: 2px; }
-    .progress-label { font-size: .9rem; color: #e0f2f1; margin-top: 8px; letter-spacing: .4px; }
+    .wish-line {
+      min-height: 2.5em; margin-top: 4px; padding: 0 6px;
+      font-size: clamp(13px, 2.25dvh, 15.5px); font-style: italic; color: #e0f2f1; line-height: 1.4;
+      transition: opacity .4s ease;
+    }
+    .wish-line.pop { animation: wishPop .55s cubic-bezier(.175,.885,.32,1.35); }
+    @keyframes wishPop {
+      0% { opacity: .35; transform: translateY(7px) scale(.94); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .progress-label { font-size: clamp(12px, 2.1dvh, 14.5px); color: #b2dfdb; margin-top: 2px; letter-spacing: .4px; }
     .progress-track {
       height: 10px; border-radius: 999px; margin: 8px 26px 0;
       background: rgba(255,255,255,.12); border: 1px solid rgba(243,210,122,.45);
@@ -249,7 +260,7 @@
       font-size: clamp(13px, 2.2dvh, 15px);
     }
     .arena { height: clamp(262px, 44dvh, 330px); }
-    .scene { height: clamp(318px, 48dvh, 330px); }
+    .scene { height: clamp(286px, 44.5dvh, 318px); }
     .hint { font-size: clamp(13px, 2.3dvh, 16px); }
     .reveal-screen {
       padding: clamp(20px, 3.8dvh, 36px) clamp(20px, 6.5vw, 30px) clamp(18px, 3.4dvh, 32px);
@@ -317,7 +328,8 @@
         <!-- Las 5 margaritas se dibujan con JavaScript -->
       </div>
 
-      <p class="hint" id="hint">🎨 Pinta las margaritas para desbloquear tu regalo</p>
+      <p class="hint" id="hint">🎨 Pinta las 5 margaritas para desbloquear tu regalo</p>
+      <p class="wish-line" id="stepMessage" aria-live="polite">Cada margarita guarda algo de tu historia ✨</p>
       <p class="progress-label" id="progressLabel">🌼 0 de 5 margaritas</p>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -393,13 +405,21 @@
     const spots = [
       { left: '0%',   top: '8px',   petal: '#ffffff', delay: '0s'   },
       { left: '72%',  top: '8px',   petal: '#ffd9e8', delay: '.5s'  },
-      { left: '-2%',  top: '168px', petal: '#ffd9e8', delay: '1s'   },
-      { left: '74%',  top: '168px', petal: '#ffffff', delay: '1.5s' },
-      { left: '37%',  top: '205px', petal: '#fff3c4', delay: '.8s'  }
+      { left: '-2%',  top: '148px', petal: '#ffd9e8', delay: '1s'   },
+      { left: '74%',  top: '148px', petal: '#ffffff', delay: '1.5s' },
+      { left: '37%',  top: '182px', petal: '#fff3c4', delay: '.8s'  }
     ];
 
     const scene = document.getElementById('scene');
     const hint = document.getElementById('hint');
+    const stepMessage = document.getElementById('stepMessage');
+    const stepMessages = [
+      '🌼 Tu luz florece',
+      '🗽 Sueña en grande',
+      '✨ Tus logros cuentan',
+      '🌟 Estás haciendo historia',
+      '🤍 Te mereces cuidarte'
+    ];
     const progressLabel = document.getElementById('progressLabel');
     const progressFill = document.getElementById('progressFill');
     let painted = 0;
@@ -423,6 +443,10 @@
       if (finished || btn.classList.contains('painted')) return;
       btn.classList.add('painted');
       painted++;
+      stepMessage.textContent = stepMessages[painted - 1];
+      stepMessage.classList.remove('pop');
+      void stepMessage.offsetWidth;
+      stepMessage.classList.add('pop');
       progressLabel.textContent = '🌼 ' + painted + ' de ' + total + ' margaritas';
       progressFill.style.width = (painted / total * 100) + '%';
       if (painted < total) {
